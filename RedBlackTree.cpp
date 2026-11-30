@@ -1,6 +1,7 @@
 #include "RedBlackTree.h"
 
 #include <stdexcept>
+#include <utility>
 
 RedBlackTree::RedBlackTree() = default;
 
@@ -11,6 +12,29 @@ RedBlackTree::RedBlackTree(int value)
 
 RedBlackTree::RedBlackTree(const RedBlackTree &other)
     : numItems(other.numItems), root(CloneSubtree(other.root, nullptr)) {}
+
+RedBlackTree::~RedBlackTree() { DeleteSubtree(root); }
+
+void RedBlackTree::DeleteSubtree(RBTNode *node) {
+  if (node == nullptr) {
+    return;
+  }
+
+  DeleteSubtree(node->left);
+  DeleteSubtree(node->right);
+  delete node;
+}
+
+RedBlackTree &RedBlackTree::operator=(const RedBlackTree &other) {
+  if (this == &other) {
+    return *this;
+  }
+
+  RedBlackTree copy(other);
+  std::swap(root, copy.root);
+  std::swap(numItems, copy.numItems);
+  return *this;
+}
 
 RBTNode *RedBlackTree::CloneSubtree(const RBTNode *n, RBTNode *parent)
 {

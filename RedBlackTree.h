@@ -25,6 +25,9 @@ public:
 
     RedBlackTree(const RedBlackTree &other);
 
+    ~RedBlackTree();
+    RedBlackTree &operator=(const RedBlackTree &other);
+
     void Insert(int value);
     bool Contains(int value) const;
     int GetMin() const;
@@ -39,6 +42,7 @@ public:
 private:
     friend void TestLargeTreeAndInvariants();
     static RBTNode *CloneSubtree(const RBTNode *n, RBTNode *parent);
+    static void DeleteSubtree(RBTNode *node);
 
     void RotateLeft(RBTNode *n);
     void RotateRight(RBTNode *n);
