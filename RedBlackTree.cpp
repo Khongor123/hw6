@@ -122,7 +122,7 @@ void RedBlackTree::Remove(int value)
             removed->right->parent = removed;
         }
 
-        replace(target, removed);
+        replace(target, removed); 
         removed->left = target->left;
         removed->left->parent = removed;
         removed->color = target->color;
