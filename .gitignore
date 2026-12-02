@@ -1,0 +1,5 @@
+.DS_Store
+.clangd
+rbt-tests
+speed-test
+*.dSYM/
